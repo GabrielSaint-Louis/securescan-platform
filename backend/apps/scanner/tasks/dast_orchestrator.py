@@ -158,7 +158,7 @@ def run_dast_module(self, scan_id: str, module_name: str, crawl_data: dict, targ
 
         import importlib
 
-        module = importlib.import_module(module_map[module_name])
+        module = importlib.import_module('backend.apps.scanner.tasks.modules.' + module_map[module_name])
         func = getattr(module, func_map[module_name])
         findings = func(crawl_result, target_url)
 

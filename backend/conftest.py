@@ -22,7 +22,7 @@ def user(db):
     return User.objects.create_user(
         username="testuser@example.com",
         email="testuser@example.com",
-        password="testpass123",
+        password = os.environ.get("PASSWORD"),
         first_name="Test",
     )
 

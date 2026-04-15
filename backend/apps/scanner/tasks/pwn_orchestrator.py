@@ -270,7 +270,7 @@ def orchestrate_pwn_scan(self, scan_id: str) -> dict:
             )
 
             try:
-                module = importlib.import_module(mod_path)
+                module = __import__(mod_path, fromlist=[func_name])
                 func = getattr(module, func_name)
                 dast_findings = func(cr, target_url)
                 all_findings.extend(dast_findings)

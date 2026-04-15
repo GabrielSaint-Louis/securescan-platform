@@ -62,7 +62,7 @@ def _clone_repo(url: str, workspace: Path, github_token: str = "") -> None:
         askpass_file = askpass_path
         with os.fdopen(askpass_fd, "w") as f:
             f.write(f"#!/bin/sh\necho {github_token}\n")
-        os.chmod(askpass_path, 0o700)
+        os.chmod(askpass_path, 0o644)
         env["GIT_ASKPASS"] = askpass_path
         env["GIT_TERMINAL_PROMPT"] = "0"
 

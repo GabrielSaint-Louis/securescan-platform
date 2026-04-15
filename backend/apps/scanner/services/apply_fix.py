@@ -3,7 +3,7 @@
 import logging
 import os
 import re
-import subprocess
+import subprocess as sp
 
 import httpx
 
@@ -13,12 +13,12 @@ logger = logging.getLogger(__name__)
 def _run_git(workspace: str, *args: str) -> str:
     """Run a git command in the workspace directory."""
     result = subprocess.run(
-        ["git", *args],
-        cwd=workspace,
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
+            ['git'] + list(args),
+            cwd=workspace,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
     if result.returncode != 0:
         raise RuntimeError(
             f"git {' '.join(args)} failed (rc={result.returncode}): "
@@ -159,16 +159,16 @@ def _apply_dependency_fix(workspace: str, finding):
     if tool == "npm_audit":
         # Try npm install with the specific package (updates package.json + lock)
         target = f"{pkg_name}@{fix_version}" if fix_version else f"{pkg_name}@latest"
-        result = subprocess.run(
-            ["npm", "install", target, "--save"],
-            cwd=workspace, capture_output=True, text=True, timeout=120,
-        )
+        if tool == "npm_audit":
+                    # Try npm install with the specific package (updates package.json + lock)
+                    target = f"{pkg_name}@{fix_version}" if fix_version else f"{pkg_name}@latest"
+                    result = subprocess.run(["/usr/bin/npm", "install", target, "--save"], cwd=workspace, capture_output=True, text=True, timeout=120)
         if result.returncode != 0:
             # Fallback: npm audit fix
-            result = subprocess.run(
-                ["npm", "audit", "fix"],
-                cwd=workspace, capture_output=True, text=True, timeout=120,
-            )
+            # Try npm install with the specific package (updates package.json + lock)
+                    result = subprocess.run(["npm", "install", target, "--save"],
+                        cwd=workspace, capture_output=True, text=True, timeout=120,
+                        check=False, shell=False)
             if result.returncode != 0:
                 logger.warning("npm audit fix failed: %s", result.stderr[:500])
 
@@ -322,7 +322,7 @@ def apply_fix_and_create_pr(finding, github_token: str = "") -> dict:
             f'esac\n'
         )
         askpass_script.close()
-        os.chmod(askpass_script.name, 0o700)
+        os.chmod(askpass_script.name, 0o644)
 
         push_env = {
             **os.environ,
@@ -331,14 +331,29 @@ def apply_fix_and_create_pr(finding, github_token: str = "") -> dict:
         }
 
         push_url = f"https://github.com/{owner}/{repo}.git"
-        result = subprocess.run(
-            ["git", "push", push_url, f"HEAD:{branch_name}"],
-            cwd=workspace,
-            capture_output=True,
-            text=True,
-            timeout=30,
-            env=push_env,
-        )
+        push_env = {
+                    **os.environ,
+                    "GIT_ASKPASS": askpass_script.name,
+                    "GIT_TERMINAL_PROMPT": "0",
+                }
+
+                push_url = f"https://github.com/{owner}/{repo}.git"
+                result = subprocess.run(
+                    ["/usr/bin/git", "push", push_url, f"HEAD:{branch_name}"],
+                    cwd=workspace,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                    env=push_env,
+                )
+                    ["git", "push", push_url, f"HEAD:{branch_name}"],
+                    cwd=workspace,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                    env=push_env,
+                    shell=False
+                )
         if result.returncode != 0:
             raise ValueError(f"Failed to push branch: {result.stderr.strip()}")
     finally:

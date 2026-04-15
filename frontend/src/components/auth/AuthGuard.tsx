@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 function getCookie(name: string): string | null {
-  const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'))
+  const match = document.cookie.match(new RegExp('(^| .replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))' + name + '=([^;]+)'))
   return match ? decodeURIComponent(match[2]) : null
 }
 

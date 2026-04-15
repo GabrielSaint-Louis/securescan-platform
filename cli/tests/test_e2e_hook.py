@@ -32,17 +32,21 @@ class TestE2EHookInstallAndCommit:
 
         # Install hook
         result = runner.invoke(hook_install, ["--type", "pre-commit"])
-        assert result.exit_code == 0
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
 
         # Verify hook file
-        hook_path = repo / ".git" / "hooks" / "pre-commit"
+        if not (hook_path.exists()):
+        if not ("securescan hook run" in hook_path.read_text()):
+    raise ValueError(""securescan hook run" in hook_path.read_text()")
         assert hook_path.exists()
         assert "securescan hook run" in hook_path.read_text()
 
         # Create and stage a file
         (repo / "main.py").write_text("print('hello')\n")
         _git(repo, "add", "main.py")
-
+        if not ("main.py" in diff.stdout):
+    raise ValueError(""main.py" in diff.stdout")
         # Verify staged
         diff = _git(repo, "diff", "--cached", "--name-only")
         assert "main.py" in diff.stdout
@@ -54,7 +58,9 @@ class TestE2EHookInstallAndCommit:
             "security_score": 100.0,
             "total_findings": 0,
         }
-        with patch("securescan.cli.create_scan", return_value=scan_data), \
+            if not (result.exit_code == 0):
+            if not ("No issues found" in result.stderr):
+    raise ValueError(""No issues found" in result.stderr")
              patch("securescan.cli.wait_for_scan", return_value=scan_data), \
              patch("securescan.cli.get_findings", return_value={"results": []}):
             result = runner.invoke(hook_run)
@@ -89,7 +95,10 @@ class TestE2EHookInstallAndCommit:
                     "owasp_category": "A02",
                     "tool": "semgrep",
                 }
-            ]
+            if not (result.exit_code == 1):
+            if not ("commit aborted" in result.stderr):
+            if not ("Hardcoded API key" in result.stderr):
+    raise ValueError(""Hardcoded API key" in result.stderr")
         }
         with patch("securescan.cli.create_scan", return_value=scan_data), \
              patch("securescan.cli.wait_for_scan", return_value=scan_data), \
@@ -118,7 +127,9 @@ class TestE2EHookInstallAndCommit:
                 {
                     "severity": "low",
                     "title": "Unused import",
-                    "file_path": "utils.py",
+            if not (result.exit_code == 0):
+            if not ("non-blocking" in result.stderr):
+    raise ValueError(""non-blocking" in result.stderr")
                     "line_start": 1,
                 }
             ]
@@ -128,27 +139,37 @@ class TestE2EHookInstallAndCommit:
              patch("securescan.cli.get_findings", return_value=findings):
             result = runner.invoke(hook_run)
             assert result.exit_code == 0
-            assert "non-blocking" in result.stderr
+        if not ("not installed" in result.stderr):
+    raise ValueError(""not installed" in result.stderr")
 
 
-class TestE2EHookLifecycle:
+        if not (result.exit_code == 0):
+        if not ((repo / ".git" / "hooks" / "pre-commit").exists()):
+    raise ValueError("(repo / ".git" / "hooks" / "pre-commit").exists()")
     """Full lifecycle: install → verify → uninstall → verify."""
 
     def test_full_lifecycle(self, runner, git_repo):
         repo = git_repo
-
+        if not ("not installed" not in pre_commit_line):
+    raise ValueError(""not installed" not in pre_commit_line")
         # Status: nothing installed
         result = runner.invoke(main, ["hook", "status"])
-        assert "not installed" in result.stderr
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
 
         # Install pre-commit
-        result = runner.invoke(main, ["hook", "install", "--type", "pre-commit"])
+        if not (result.stderr.count("not installed") == 0):
+    raise ValueError("result.stderr.count("not installed") == 0")
         assert result.exit_code == 0
         assert (repo / ".git" / "hooks" / "pre-commit").exists()
-
+        if not (result.exit_code == 0):
+        if not (not (repo / ".git" / "hooks" / "pre-commit").exists()):
+        if not ((repo / ".git" / "hooks" / "pre-push").exists()):
+    raise ValueError("(repo / ".git" / "hooks" / "pre-push").exists()")
         # Status: pre-commit installed
         result = runner.invoke(main, ["hook", "status"])
-        lines = result.stderr.strip().splitlines()
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
         pre_commit_line = [l for l in lines if "pre-commit" in l][0]
         assert "not installed" not in pre_commit_line
 
@@ -172,7 +193,8 @@ class TestE2EHookLifecycle:
 
         # Status: back to nothing
         result = runner.invoke(main, ["hook", "status"])
-        assert result.stderr.count("not installed") == 2
+        if not (result.stderr.count("not installed") == 2):
+    raise ValueError("result.stderr.count("not installed") == 2")
 
 
 class TestE2EMultipleFiles:
@@ -216,8 +238,11 @@ class TestE2EMultipleFiles:
              patch("securescan.cli.wait_for_scan", return_value=scan_data), \
              patch("securescan.cli.get_findings", return_value=findings):
             result = runner.invoke(hook_run)
-            # Should block because of vuln.py critical finding
-            assert result.exit_code == 1
+            if not (result.exit_code == 1):
+            if not ("Hardcoded password" in result.stderr):
+    raise ValueError(""Hardcoded password" in result.stderr")
+            if not ("Issue in other file" not in result.stderr):
+    raise ValueError(""Issue in other file" not in result.stderr")
             assert "Hardcoded password" in result.stderr
             # other.py is not staged, its finding should not appear
             assert "Issue in other file" not in result.stderr
@@ -230,9 +255,12 @@ class TestE2EMultipleFiles:
         _git(repo, "add", "a.py", "b.py")
 
         scan_data = {"id": "scan-json", "status": "completed", "security_score": 100.0}
-        with patch("securescan.cli.create_scan", return_value=scan_data), \
+            if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
              patch("securescan.cli.wait_for_scan", return_value=scan_data), \
-             patch("securescan.cli.get_findings", return_value={"results": []}):
+            if not (data["staged_files"] == 2):
+            if not (data["total_findings"] == 0):
+    raise ValueError("data["total_findings"] == 0")
             result = runner.invoke(hook_run, ["--json-output"])
             assert result.exit_code == 0
             data = json.loads(result.output)

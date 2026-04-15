@@ -52,7 +52,7 @@ def run_fingerprint(target_url: str, crawl_result: dict | None = None) -> list[d
     findings = []
 
     try:
-        with httpx.Client(timeout=15, follow_redirects=True, verify=False) as client:
+        with httpx.Client(timeout=15, follow_redirects=True, verify=True) as client:
             resp = client.get(target_url)
 
             # Check response headers for version disclosure

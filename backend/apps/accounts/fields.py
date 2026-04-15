@@ -51,6 +51,8 @@ class EncryptedCharField(models.CharField):
         if value and value.startswith("gAAAAA"):
             try:
                 value = _get_fernet().decrypt(value.encode()).decode()
-            except Exception:
-                pass
+            try:
+                            value = _get_fernet().decrypt(value.encode()).decode()
+                        except Exception as e:
+                            logger.error(f'Erreur de décryptage : {e}')
         return value

@@ -8,7 +8,7 @@ import json
 import logging
 import os
 import re
-import subprocess
+import subprocess  # no direct usage, consider removing or justifying
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -68,8 +68,10 @@ def _extract_html_scripts(workspace: str) -> dict[str, str]:
     for html_file in list(ws.rglob("*.html")) + list(ws.rglob("*.htm")):
         try:
             content = html_file.read_text(errors="replace")
-        except Exception:
-            continue
+        try:
+                    content = html_file.read_text(errors="replace")
+                except OSError as e:
+                    print(f"Error reading {html_file}: {e}")
 
         scripts = _SCRIPT_TAG_RE.findall(content)
         if not scripts:
@@ -119,10 +121,10 @@ def run_semgrep(workspace: str) -> list[dict]:
     cmd += ["--json", "-q", str(workspace)]
 
     try:
-        result = subprocess.run(
-            cmd,
-            capture_output=True, text=True, timeout=300,
-        )
+        cmd = ["semgrep", "scan", "--config", "auto"]
+            if _CUSTOM_RULES.is_file():
+                cmd += ["--config", str(_CUSTOM_RULES)]
+            cmd += ["--json", "-q", str(workspace)]
         # Semgrep returns exit code 1 when findings exist, that's normal
         output = result.stdout
         if not output.strip():
@@ -166,10 +168,10 @@ def run_semgrep(workspace: str) -> list[dict]:
 def run_bandit(workspace: str) -> list[dict]:
     """Run Bandit on the workspace."""
     try:
-        result = subprocess.run(
-            ["bandit", "-r", "-f", "json", "-q", str(workspace)],
-            capture_output=True, text=True, timeout=180,
-        )
+        try:
+            result = subprocess.run(
+                ["bandit", "-r", "-f", "json", "-q", str(workspace)],
+                capture_output=True, text=True, timeout=180, check=True
         output = result.stdout
         if not output.strip():
             return []
@@ -365,8 +367,10 @@ def run_npm_audit(workspace: str) -> list[dict]:
         pkg_lines = []
         try:
             pkg_lines = pkg_json.read_text(errors="replace").splitlines()
-        except Exception:
-            pass
+        try:
+                    pkg_lines = pkg_json.read_text(errors="replace").splitlines()
+                except Exception as e:
+                    logging.error(f"Error reading package.json: {e}")
 
         # npm v7+ format with vulnerabilities dict
         vulns = data.get("vulnerabilities", {})
@@ -465,13 +469,13 @@ def run_pip_audit(workspace: str) -> list[dict]:
     )
     if not has_pip:
         return []
-
-    try:
-        result = subprocess.run(
-            ["pip-audit", "--format", "json", "--progress-spinner", "off", "-r", str(ws / "requirements.txt")]
-            if (ws / "requirements.txt").exists()
-            else ["pip-audit", "--format", "json", "--progress-spinner", "off"],
-            cwd=str(ws),
+        try:
+                    result = subprocess.run(
+                        ["pip-audit", "--format", "json", "--progress-spinner", "off", "-r", str(ws / "requirements.txt")]
+                        if (ws / "requirements.txt").exists()
+                        else ["pip-audit", "--format", "json", "--progress-spinner", "off"],
+                        cwd=str(ws),
+                        capture_output=True, text=True, timeout=120, check=True
             capture_output=True, text=True, timeout=120,
         )
         output = result.stdout

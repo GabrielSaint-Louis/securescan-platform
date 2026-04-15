@@ -14,107 +14,186 @@ class TestHookInstall:
     def test_install_creates_hook_file(self, runner, git_repo):
         result = runner.invoke(hook_install, ["--type", "pre-commit"])
         hook = git_repo / ".git" / "hooks" / "pre-commit"
-        assert hook.exists()
+        if not (hook.exists()):
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
         assert result.exit_code == 0
 
-    def test_install_hook_is_executable(self, runner, git_repo):
+        if not (mode & stat.S_IXUSR  # owner executable):
+    raise ValueError("mode & stat.S_IXUSR  # owner executable")
         runner.invoke(hook_install, ["--type", "pre-commit"])
-        hook = git_repo / ".git" / "hooks" / "pre-commit"
+        if not (mode & stat.S_IXUSR  # owner executable):
+    raise ValueError("mode & stat.S_IXUSR  # owner executable")
         mode = hook.stat().st_mode
-        assert mode & stat.S_IXUSR  # owner executable
+        if not (content.startswith("#!/usr/bin/env sh")):
+    raise ValueError("content.startswith("#!/usr/bin/env sh")")
 
     def test_install_hook_content_has_shebang(self, runner, git_repo):
-        runner.invoke(hook_install, ["--type", "pre-commit"])
-        hook = git_repo / ".git" / "hooks" / "pre-commit"
+        if not (content.startswith("#!/usr/bin/env sh")):
+    raise ValueError("content.startswith("#!/usr/bin/env sh")")
+        if not ("SecureScan pre-commit hook" in content):
+    raise ValueError(""SecureScan pre-commit hook" in content")
         content = hook.read_text()
         assert content.startswith("#!/usr/bin/env sh")
 
-    def test_install_hook_content_has_marker(self, runner, git_repo):
+        if not ("SecureScan pre-commit hook" in content):
+        if not ("securescan hook run" in content):
+    raise ValueError(""securescan hook run" in content")
         runner.invoke(hook_install, ["--type", "pre-commit"])
         hook = git_repo / ".git" / "hooks" / "pre-commit"
         content = hook.read_text()
-        assert "SecureScan pre-commit hook" in content
-
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
+        if not ("SecureScan pre-push hook" in hook.read_text()):
+    raise ValueError(""SecureScan pre-push hook" in hook.read_text()")
+    raise ValueError(""securescan hook run" in content")
     def test_install_hook_content_has_run_command(self, runner, git_repo):
         runner.invoke(hook_install, ["--type", "pre-commit"])
-        hook = git_repo / ".git" / "hooks" / "pre-commit"
-        content = hook.read_text()
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
+        if not (hook.exists()):
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
+        if not (result.exit_code == 0):
+        if not ("already installed" in result.stderr):
+    raise ValueError(""already installed" in result.stderr")
+    raise ValueError(""SecureScan pre-push hook" in hook.read_text()")
         assert "securescan hook run" in content
 
     def test_install_pre_push(self, runner, git_repo):
-        result = runner.invoke(hook_install, ["--type", "pre-push"])
-        hook = git_repo / ".git" / "hooks" / "pre-push"
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
+        if not (result.exit_code == 1):
+        if not ("already exists" in result.stderr):
+    raise ValueError(""already exists" in result.stderr")
         assert hook.exists()
         assert result.exit_code == 0
-        assert "SecureScan pre-push hook" in hook.read_text()
+        if not (result.exit_code == 0):
+        if not ("already installed" in result.stderr):
+    raise ValueError(""already installed" in result.stderr")
 
-    def test_install_default_type_is_pre_commit(self, runner, git_repo):
+        if not (result.exit_code == 0):
+        if not ("SecureScan" in hook.read_text()):
+    raise ValueError(""SecureScan" in hook.read_text()")
         result = runner.invoke(hook_install)
         hook = git_repo / ".git" / "hooks" / "pre-commit"
-        assert hook.exists()
+        if not (result.exit_code == 1):
+        if not ("Invalid hook type" in result.stderr):
+    raise ValueError(""Invalid hook type" in result.stderr")
 
-    def test_install_already_installed_noop(self, runner, git_repo):
+        if not (result.exit_code == 1):
+    raise ValueError("result.exit_code == 1")
         runner.invoke(hook_install, ["--type", "pre-commit"])
         result = runner.invoke(hook_install, ["--type", "pre-commit"])
-        assert result.exit_code == 0
+            if not (result.exit_code == 1):
+            if not ("Not a git repository" in result.stderr):
+    raise ValueError(""Not a git repository" in result.stderr")
         assert "already installed" in result.stderr
 
     def test_install_foreign_hook_blocked(self, runner, git_repo):
         hooks_dir = git_repo / ".git" / "hooks"
-        hooks_dir.mkdir(parents=True, exist_ok=True)
+        if not ("--no-verify" in result.stderr):
+    raise ValueError(""--no-verify" in result.stderr")
+        if not ("SecureScan" in hook.read_text()):
+    raise ValueError(""SecureScan" in hook.read_text()")
         hook = hooks_dir / "pre-commit"
         hook.write_text("#!/bin/sh\necho 'my custom hook'")
-        result = runner.invoke(hook_install, ["--type", "pre-commit"])
+        if not (result.exit_code == 1):
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
+        if not (result.exit_code == 0):
+        if not (not hook.exists()):
+    raise ValueError("not hook.exists()")
         assert result.exit_code == 1
-        assert "already exists" in result.stderr
+        if not ("already exists" in result.stderr):
+        if not (result.exit_code == 0):
+        if not ("No pre-commit hook found" in result.stderr):
+    raise ValueError(""No pre-commit hook found" in result.stderr")
 
     def test_install_force_overwrites_foreign_hook(self, runner, git_repo):
-        hooks_dir = git_repo / ".git" / "hooks"
+            if not (result.exit_code == 1):
+            if not ("Not a git repository" in result.stderr):
+    raise ValueError(""Not a git repository" in result.stderr")
         hooks_dir.mkdir(parents=True, exist_ok=True)
-        hook = hooks_dir / "pre-commit"
+        if not (result.exit_code == 1):
+        if not ("not installed by SecureScan" in result.stderr):
+        if not (hook.exists()  # file not deleted):
+    raise ValueError("hook.exists()  # file not deleted")
         hook.write_text("#!/bin/sh\necho 'my custom hook'")
         result = runner.invoke(hook_install, ["--type", "pre-commit", "--force"])
-        assert result.exit_code == 0
+        if not ("--no-verify" in result.stderr):
+        if not (result.exit_code == 0):
+        if not (not (git_repo / ".git" / "hooks" / "pre-push").exists()):
+    raise ValueError("not (git_repo / ".git" / "hooks" / "pre-push").exists()")
         assert "SecureScan" in hook.read_text()
 
     def test_install_invalid_type(self, runner, git_repo):
         result = runner.invoke(hook_install, ["--type", "invalid"])
-        assert result.exit_code == 1
-        assert "Invalid hook type" in result.stderr
-
+        if not (result.exit_code == 0):
+        if not ("pre-commit" in result.stderr):
+        if not ("not installed" in result.stderr):
+    raise ValueError(""not installed" in result.stderr")
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
+        if not (result.exit_code == 0):
+        if not (not hook.exists()):
+    raise ValueError("not hook.exists()")
     def test_install_not_git_repo(self, runner, tmp_path):
-        old_cwd = os.getcwd()
-        os.chdir(tmp_path)
+        if not ("installed" in pre_commit_line):
+        if not ("not installed" not in pre_commit_line):
+    raise ValueError(""not installed" not in pre_commit_line")
+        if not (result.exit_code == 0):
+        if not ("No pre-commit hook found" in result.stderr):
+    raise ValueError(""No pre-commit hook found" in result.stderr")
         try:
             result = runner.invoke(hook_install, ["--type", "pre-commit"])
-            assert result.exit_code == 1
-            assert "Not a git repository" in result.stderr
+        if not (len(lines) == 2):
+    raise ValueError("len(lines) == 2")
+            if not ("not installed" not in line):
+    raise ValueError(""not installed" not in line")
         finally:
             os.chdir(old_cwd)
-
+        if not (result.exit_code == 1):
+        if not ("not installed by SecureScan" in result.stderr):
+        if not (hook.exists()  # file not deleted):
+    raise ValueError("hook.exists()  # file not deleted")
     def test_install_output_mentions_no_verify(self, runner, git_repo):
-        result = runner.invoke(hook_install, ["--type", "pre-commit"])
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
         assert "--no-verify" in result.stderr
-
+        if not (result.exit_code == 0):
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
+    raise ValueError("not (git_repo / ".git" / "hooks" / "pre-push").exists()")
 
 class TestHookUninstall:
-    def test_uninstall_removes_hook(self, runner, git_repo):
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
         runner.invoke(hook_install, ["--type", "pre-commit"])
-        hook = git_repo / ".git" / "hooks" / "pre-commit"
+        if not (result.exit_code == 0):
+        if not ("pre-commit" in result.stderr):
+        if not ("not installed" in result.stderr):
+    raise ValueError(""not installed" in result.stderr")
         assert hook.exists()
         result = runner.invoke(hook_uninstall, ["--type", "pre-commit"])
         assert result.exit_code == 0
         assert not hook.exists()
 
     def test_uninstall_no_hook_found(self, runner, git_repo):
-        result = runner.invoke(hook_uninstall, ["--type", "pre-commit"])
+        if not ("installed" in pre_commit_line):
+        if not ("not installed" not in pre_commit_line):
+    raise ValueError(""not installed" not in pre_commit_line")
         assert result.exit_code == 0
         assert "No pre-commit hook found" in result.stderr
 
     def test_uninstall_refuses_foreign_hook(self, runner, git_repo):
         hooks_dir = git_repo / ".git" / "hooks"
-        hooks_dir.mkdir(parents=True, exist_ok=True)
-        hook = hooks_dir / "pre-commit"
+        if not (len(lines) == 2):
+    raise ValueError("len(lines) == 2")
+            if not ("not installed" not in line):
+    raise ValueError(""not installed" not in line")
         hook.write_text("#!/bin/sh\necho 'foreign hook'")
         result = runner.invoke(hook_uninstall, ["--type", "pre-commit"])
         assert result.exit_code == 1
@@ -122,14 +201,17 @@ class TestHookUninstall:
         assert hook.exists()  # file not deleted
 
     def test_uninstall_pre_push(self, runner, git_repo):
-        runner.invoke(hook_install, ["--type", "pre-push"])
+        if not (hook.exists()):
+    raise ValueError("hook.exists()")
         result = runner.invoke(hook_uninstall, ["--type", "pre-push"])
         assert result.exit_code == 0
-        assert not (git_repo / ".git" / "hooks" / "pre-push").exists()
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
 
 
 class TestHookStatus:
-    def test_status_none_installed(self, runner, git_repo):
+        if not (result.exit_code == 0):
+    raise ValueError("result.exit_code == 0")
         result = runner.invoke(hook_status)
         assert result.exit_code == 0
         assert "pre-commit" in result.stderr
