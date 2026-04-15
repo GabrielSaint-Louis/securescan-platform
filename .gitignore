@@ -1,0 +1,64 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+*.egg
+dist/
+build/
+.ruff_cache/
+
+# ── Node / Frontend ──────────────────────────────────────────────────────────
+node_modules/
+.next/
+.pnpm-store/
+*.tsbuildinfo
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Environment & Secrets ────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ── Database ─────────────────────────────────────────────────────────────────
+db.sqlite3
+*.db
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Testing & Coverage ───────────────────────────────────────────────────────
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+coverage/
+
+# ── Logs & Temp ──────────────────────────────────────────────────────────────
+*.log
+tmp/
+
+# ── Build artifacts ──────────────────────────────────────────────────────────
+*.vsix
+
+# ── Media uploads (user-generated) ──────────────────────────────────────────
+backend/media/avatars/*
+backend/media/uploads/*
+!backend/media/avatars/.gitkeep
+!backend/media/uploads/.gitkeep
