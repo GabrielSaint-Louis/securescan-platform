@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securescan-cli"
+version = "0.1.0"
+description = "SecureScan CLI — security scanning from your terminal"
+requires-python = ">=3.9"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.25",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+securescan = "securescan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
