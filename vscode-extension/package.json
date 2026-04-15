@@ -1,0 +1,202 @@
+{
+  "name": "securescan",
+  "displayName": "SecureScan",
+  "description": "Security scanning, inline diagnostics, AI fixes and chat — directly from VSCode",
+  "version": "0.1.0",
+  "publisher": "securescan",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "scanner",
+    "owasp",
+    "semgrep",
+    "bandit",
+    "eslint",
+    "vulnerability"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "securescan.setApiKey",
+        "title": "SecureScan: Set API Key"
+      },
+      {
+        "command": "securescan.setServerUrl",
+        "title": "SecureScan: Set Server URL"
+      },
+      {
+        "command": "securescan.logout",
+        "title": "SecureScan: Logout"
+      },
+      {
+        "command": "securescan.scanWorkspace",
+        "title": "SecureScan: Scan Workspace",
+        "icon": "$(play)"
+      },
+      {
+        "command": "securescan.refreshFindings",
+        "title": "SecureScan: Refresh Findings",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "securescan.viewFinding",
+        "title": "SecureScan: View Finding Details"
+      },
+      {
+        "command": "securescan.generateFix",
+        "title": "SecureScan: Generate AI Fix"
+      },
+      {
+        "command": "securescan.applyFix",
+        "title": "SecureScan: Apply Fix"
+      },
+      {
+        "command": "securescan.updateStatus",
+        "title": "SecureScan: Update Finding Status"
+      },
+      {
+        "command": "securescan.openChat",
+        "title": "SecureScan: Open Security Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "securescan.toggleGroupBy",
+        "title": "SecureScan: Toggle Group By",
+        "icon": "$(list-tree)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "securescan",
+          "title": "SecureScan",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "securescan": [
+        {
+          "type": "webview",
+          "id": "securescan.sidebar",
+          "name": "Dashboard"
+        },
+        {
+          "id": "securescan.findingsTree",
+          "name": "Findings Tree"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "securescan.scanWorkspace",
+          "when": "view == securescan.findingsTree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "securescan.refreshFindings",
+          "when": "view == securescan.findingsTree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "securescan.toggleGroupBy",
+          "when": "view == securescan.findingsTree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "securescan.openChat",
+          "when": "view == securescan.findingsTree",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "securescan.viewFinding",
+          "when": "viewItem == finding",
+          "group": "inline"
+        },
+        {
+          "command": "securescan.generateFix",
+          "when": "viewItem == finding"
+        },
+        {
+          "command": "securescan.applyFix",
+          "when": "viewItem == finding"
+        },
+        {
+          "command": "securescan.updateStatus",
+          "when": "viewItem == finding"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SecureScan",
+      "properties": {
+        "securescan.serverUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Base URL of your SecureScan instance (e.g. https://securescan.example.com)"
+        },
+        "securescan.autoScanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically trigger a scan when files are saved"
+        },
+        "securescan.autoScanDebounceMs": {
+          "type": "number",
+          "default": 5000,
+          "description": "Debounce delay (ms) for auto-scan on save"
+        },
+        "securescan.showBountyStatus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show bounty points and level in the status bar"
+        },
+        "securescan.severityFilter": {
+          "type": "array",
+          "default": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "info"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Severity levels to display"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "npm run compile -- --watch",
+    "package": "npm run compile -- --minify",
+    "lint": "eslint src --ext ts",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vitest/coverage-v8": "^4.1.1",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "vitest": "^4.1.1"
+  }
+}
