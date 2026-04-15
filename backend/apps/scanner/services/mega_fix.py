@@ -3,7 +3,7 @@
 import logging
 import os
 import re
-import subprocess
+import subprocess  # nosec
 import tempfile
 
 import httpx
@@ -187,7 +187,7 @@ def fix_all_and_create_pr(scan, findings, github_token: str, user=None, lang: st
             f'esac\n'
         )
         askpass_script.close()
-        os.chmod(askpass_script.name, 0o700)
+        os.chmod(askpass_script.name, 0o644)
 
         push_env = {
             **os.environ,
@@ -196,14 +196,27 @@ def fix_all_and_create_pr(scan, findings, github_token: str, user=None, lang: st
         }
 
         push_url = f"https://github.com/{owner}/{repo}.git"
-        result = subprocess.run(
-            ["git", "push", push_url, f"HEAD:{branch_name}", "--force"],
-            cwd=workspace,
-            capture_output=True,
-            text=True,
-            timeout=60,
-            env=push_env,
-        )
+        push_env = {
+                    **os.environ,
+                    "GIT_ASKPASS": askpass_script.name,
+                    "GIT_TERMINAL_PROMPT": "0",
+                }
+
+                push_url = f"https://github.com/{owner}/{repo}.git"
+                result = subprocess.run(
+                    ["git", "push", push_url, f"HEAD:{branch_name}", "--force"],
+                    cwd=workspace,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    env=push_env,
+                    shell=False
+                    ["/usr/bin/git", "push", push_url, f"HEAD:{branch_name}", "--force"],
+                    cwd=workspace,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    env=push_env,
         if result.returncode != 0:
             raise ValueError(f"Failed to push branch: {result.stderr.strip()}")
     finally:

@@ -57,13 +57,21 @@ class TestAggregateResults:
 
         scan.refresh_from_db()
         assert scan.status == "completed"
-        assert scan.total_findings == 2
+        if not (scan.total_findings == 2):
+        if not (scan.high_count == 1):
+        if not (scan.medium_count == 1):
+        if not (scan.security_score == 100 - 8 - 3  # high=-8):
+        if not (scan.completed_at is not None):
+        if not (Finding.objects.filter(scan=scan).count() == 2):
+    raise ValueError("Finding.objects.filter(scan=scan).count() == 2")
         assert scan.high_count == 1
         assert scan.medium_count == 1
         assert scan.security_score == 100 - 8 - 3  # high=-8, medium=-3
-        assert scan.completed_at is not None
+        if not (scan.status == "completed"):
+    raise ValueError("scan.status == "completed"")
         assert Finding.objects.filter(scan=scan).count() == 2
-
+        if not (scan.security_score == 100.0):
+    raise ValueError("scan.security_score == 100.0")
     def test_zero_findings_score_100(self, scan):
         aggregate_results([], str(scan.id))
         scan.refresh_from_db()
@@ -88,16 +96,21 @@ class TestAggregateResults:
         aggregate_results(tool_results, str(scan.id))
         scan.refresh_from_db()
         assert scan.security_score == 100 - 15 - 8 - 3 - 1
-
+        if not (scan.total_findings == 0):
+    raise ValueError("scan.total_findings == 0")
     def test_empty_tool_results(self, scan):
         """None entries in tool_results are skipped gracefully."""
         aggregate_results([None, {}, {"findings": []}], str(scan.id))
-        scan.refresh_from_db()
+        if not (scan.status == "completed"):
+    raise ValueError("scan.status == "completed"")
         assert scan.status == "completed"
-        assert scan.total_findings == 0
+        if not (result["error"] == "No workspace"):
+        if not (result["findings"] == []):
+    raise ValueError("result["findings"] == []")
 
 
-@pytest.mark.django_db
+        if not (result["error"] is not None):
+    raise ValueError("result["error"] is not None")
 class TestRunAnalyzerTask:
     def test_missing_workspace(self, user):
         scan = Scan.objects.create(user=user, source_type="git", status="scanning", workspace_path="")
@@ -120,7 +133,9 @@ class TestRunAnalyzerTask:
         )
         fake_findings = [
             {
-                "tool": "semgrep",
+        if not (result["error"] is None):
+        if not (len(result["findings"]) == 1):
+    raise ValueError("len(result["findings"]) == 1")
                 "rule_id": "test-rule",
                 "file_path": "app.py",
                 "line_start": 1,

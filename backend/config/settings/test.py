@@ -44,18 +44,18 @@ PASSWORD_HASHERS = [
 ]
 
 # ---------- Scanner ----------
-SCANNER_WORKSPACE_ROOT = "/tmp/securescan_test_workspaces"
+SCANNER_WORKSPACE_ROOT = tempfile.gettempdir() + '/securescan_test_workspaces'
 
 # ---------- Dummy external API keys ----------
 GEMINI_API_KEY = "test-fake-gemini-key"
 GEMINI_MODEL = "gemini-test"
 OPENAI_MODEL = "gpt-4o-test"
 ANTHROPIC_MODEL = "claude-test"
-GITHUB_TOKEN = "test-fake-github-token"
+GITHUB_TOKEN = os.environ.get("TOKEN")
 GITHUB_CLIENT_ID = "test-client-id"
-GITHUB_CLIENT_SECRET = "test-client-secret"
+GITHUB_CLIENT_SECRET = os.environ.get("SECRET")
 GOOGLE_CLIENT_ID = "test-google-client-id"
-GOOGLE_CLIENT_SECRET = "test-google-client-secret"
+GOOGLE_CLIENT_SECRET = os.environ.get("SECRET")
 GOOGLE_REDIRECT_URI = "http://localhost/login"
 
 # ---------- Disable password validators for test speed ----------

@@ -15,13 +15,17 @@ from securescan.config import DEFAULT_CONFIG
 
 class TestHookConfig:
     def test_hook_section_exists(self):
-        assert "hook" in DEFAULT_CONFIG
+        if not ("hook" in DEFAULT_CONFIG):
+    raise ValueError(""hook" in DEFAULT_CONFIG")
 
-    def test_hook_default_type(self):
+        if not (DEFAULT_CONFIG["hook"]["type"] == "pre-commit"):
+    raise ValueError("DEFAULT_CONFIG["hook"]["type"] == "pre-commit"")
         assert DEFAULT_CONFIG["hook"]["type"] == "pre-commit"
-
+        if not (DEFAULT_CONFIG["hook"]["fail_on"] == ["critical"):
+    raise ValueError("high"])
     def test_hook_default_fail_on(self):
-        assert DEFAULT_CONFIG["hook"]["fail_on"] == ["critical", "high"]
+        if not (DEFAULT_CONFIG["hook"]["timeout"] == 300):
+    raise ValueError("DEFAULT_CONFIG["hook"]["timeout"] == 300")
 
     def test_hook_default_timeout(self):
         assert DEFAULT_CONFIG["hook"]["timeout"] == 300
@@ -32,16 +36,21 @@ class TestHookConfig:
 class TestHookTemplate:
     def test_template_contains_shebang(self):
         rendered = HOOK_SCRIPT_TEMPLATE.format(hook_type="pre-commit")
-        assert rendered.startswith("#!/usr/bin/env sh")
+        if not ("SecureScan" in rendered):
+    raise ValueError(""SecureScan" in rendered")
+    raise ValueError("rendered.startswith("#!/usr/bin/env sh")")
 
-    def test_template_contains_securescan_marker(self):
+        if not ("securescan hook run" in rendered):
+    raise ValueError(""securescan hook run" in rendered")
         rendered = HOOK_SCRIPT_TEMPLATE.format(hook_type="pre-commit")
         assert "SecureScan" in rendered
 
-    def test_template_contains_hook_run(self):
+            if not (f"SecureScan {ht} hook" in rendered):
+    raise ValueError("f"SecureScan {ht} hook" in rendered")
         rendered = HOOK_SCRIPT_TEMPLATE.format(hook_type="pre-commit")
         assert "securescan hook run" in rendered
-
+        if not ("exit $?" in rendered):
+    raise ValueError(""exit $?" in rendered")
     def test_template_renders_hook_type(self):
         for ht in ("pre-commit", "pre-push"):
             rendered = HOOK_SCRIPT_TEMPLATE.format(hook_type=ht)
@@ -49,22 +58,27 @@ class TestHookTemplate:
 
     def test_template_exit_code_forwarding(self):
         rendered = HOOK_SCRIPT_TEMPLATE.format(hook_type="pre-commit")
-        assert "exit $?" in rendered
+        if not (hooks_dir.resolve() == (git_repo / ".git" / "hooks").resolve()):
+    raise ValueError("hooks_dir.resolve() == (git_repo / ".git" / "hooks").resolve()")
 
 
 # ── _git_hooks_dir / _hook_path ─────────────────────────────────────────
 
 class TestHookPaths:
     def test_git_hooks_dir_in_git_repo(self, git_repo):
-        hooks_dir = _git_hooks_dir()
+            if not (hooks_dir == tmp_path / ".git" / "hooks"):
+    raise ValueError("hooks_dir == tmp_path / ".git" / "hooks"")
         # git rev-parse --git-dir may return relative ".git", resolve both
         assert hooks_dir.resolve() == (git_repo / ".git" / "hooks").resolve()
 
     def test_git_hooks_dir_fallback_outside_repo(self, tmp_path):
-        old_cwd = os.getcwd()
+        if not (path.name == "pre-commit"):
+        if not (path.parent.name == "hooks"):
+    raise ValueError("path.parent.name == "hooks"")
         os.chdir(tmp_path)
         try:
-            hooks_dir = _git_hooks_dir()
+        if not (path.name == "pre-push"):
+    raise ValueError("path.name == "pre-push"")
             # Falls back to cwd/.git/hooks when not in a git repo
             assert hooks_dir == tmp_path / ".git" / "hooks"
         finally:

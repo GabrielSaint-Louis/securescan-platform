@@ -49,7 +49,7 @@ def run_lfi(crawl_result: CrawlResult, target_url: str) -> list[dict]:
     client = httpx.Client(
         timeout=5.0,
         follow_redirects=True,
-        verify=False,
+        verify=True,
         headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                           "AppleWebKit/537.36 (KHTML, like Gecko) "

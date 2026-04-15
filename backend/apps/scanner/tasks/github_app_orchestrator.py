@@ -31,7 +31,7 @@ def _clone_pr_ref(clone_url: str, workspace: Path, installation_token: str, head
     askpass_fd, askpass_path = tempfile.mkstemp(prefix="git_askpass_", suffix=".sh")
     with os.fdopen(askpass_fd, "w") as f:
         f.write(f"#!/bin/sh\necho {installation_token}\n")
-    os.chmod(askpass_path, 0o700)
+    os.chmod(askpass_path, 0o600)
     env["GIT_ASKPASS"] = askpass_path
     env["GIT_TERMINAL_PROMPT"] = "0"
 

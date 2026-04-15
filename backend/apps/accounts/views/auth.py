@@ -363,16 +363,17 @@ class GoogleAuthView(APIView):
         redirect_uri = self._get_redirect_uri(request)
 
         try:
-            token_response = requests.post(
-                "https://oauth2.googleapis.com/token",
-                data={
-                    "code": code,
-                    "client_id": settings.GOOGLE_CLIENT_ID,
-                    "client_secret": settings.GOOGLE_CLIENT_SECRET,
-                    "redirect_uri": redirect_uri,
-                    "grant_type": "authorization_code"
-                }
-            )
+            try:
+                        token_response = requests.post(
+                            "https://oauth2.googleapis.com/token",
+                            data={
+                                "code": code,
+                                "client_id": settings.GOOGLE_CLIENT_ID,
+                                "client_secret": settings.GOOGLE_CLIENT_SECRET,
+                                "redirect_uri": redirect_uri,
+                                "grant_type": "authorization_code"
+                            },
+                            timeout=10
             token_response.raise_for_status()
             token_res = token_response.json()
         except (requests.exceptions.RequestException, ValueError):
@@ -383,12 +384,14 @@ class GoogleAuthView(APIView):
             return Response({"error": "Google OAuth failed"}, status=400)
 
         try:
-            info_response = requests.get(
-                "https://www.googleapis.com/oauth2/v2/userinfo",
-                headers={
-                    "Authorization": f"Bearer {access_token}"
-                }
-            )
+            try:
+                        info_response = requests.get(
+                            "https://www.googleapis.com/oauth2/v2/userinfo",
+                            headers={
+                                "Authorization": f"Bearer {access_token}"
+                            },
+                            timeout=10
+                        )
             info_response.raise_for_status()
             user_info = info_response.json()
         except (requests.exceptions.RequestException, ValueError):
@@ -421,17 +424,18 @@ class GithubAuthView(APIView):
         }
         if redirect_uri:
             token_data["redirect_uri"] = redirect_uri
-
-        try:
-            token_response = requests.post(
-                "https://github.com/login/oauth/access_token",
-                headers={
-                    "Accept": "application/json"
-                },
+            try:
+                        token_response = requests.post(
+                            "https://github.com/login/oauth/access_token",
+                            headers={
+                                "Accept": "application/json"
+                            },
+                            data=token_data,
+                            timeout=10  # ajout d'un délai d'attente
                 data=token_data,
             )
             token_response.raise_for_status()
-            token_res = token_response.json()
+            logging.getLogger(__name__).error("GitHub OAuth token exchange failed")
         except (requests.exceptions.RequestException, ValueError) as exc:
             logging.getLogger(__name__).error("GitHub OAuth token exchange failed: %s", exc)
             return Response({"error": f"Failed to contact GitHub OAuth: {exc}"}, status=502)
@@ -440,12 +444,14 @@ class GithubAuthView(APIView):
         if not access_token:
             error_desc = token_res.get("error_description", token_res.get("error", "unknown"))
             return Response({"error": f"GitHub OAuth failed: {error_desc}"}, status=400)
-
-        try:
-            info_response = requests.get(
-                "https://api.github.com/user",
-                headers={
-                    "Authorization": f"Bearer {access_token}"
+            try:
+                        info_response = requests.get(
+                            "https://api.github.com/user",
+                            headers={
+                                "Authorization": f"Bearer {access_token}"
+                            },
+                            timeout=10
+                        )
                 }
             )
             info_response.raise_for_status()
@@ -490,8 +496,8 @@ class GithubAuthView(APIView):
                 ext = ".jpg"
                 if "png" in content_type:
                     ext = ".png"
-                elif "webp" in content_type:
-                    ext = ".webp"
+            except Exception as e:
+                            logger.error(f'Erreur lors de la mise à jour de l\'avatar : {e}')
                 from django.core.files.base import ContentFile  # noqa: PLC0415
                 safe_name = f"{uuid.uuid4().hex}{ext}"
                 profile.avatar.save(safe_name, ContentFile(avatar_resp.content), save=False)
@@ -517,19 +523,28 @@ class GithubReposView(APIView):
         token = profile.github_access_token
         if not token:
             return Response({"error": "GitHub not connected"}, status=400)
+            profile = request.user.profile
+                    token = profile.github_access_token
+                    if not token:
+                        return Response({"error": "GitHub not connected"}, status=400)
 
-        repos = []
-        page = 1
-        while True:
-            res = requests.get(
-                "https://api.github.com/user/repos",
-                headers={
-                    "Authorization": f"Bearer {token}",
-                    "Accept": "application/vnd.github+json",
-                },
-                params={
-                    "per_page": 100,
-                    "page": page,
+                    repos = []
+                    page = 1
+                    while True:
+                        res = requests.get(
+                            "https://api.github.com/user/repos",
+                            headers={
+                                "Authorization": f"Bearer {token}",
+                                "Accept": "application/vnd.github+json",
+                            },
+                            params={
+                                "per_page": 100,
+                                "page": page,
+                                "sort": "updated",
+                                "affiliation": "owner,collaborator,organization_member",
+                            },
+                            timeout=10  # ajout d'un délai d'attente
+                        )
                     "sort": "updated",
                     "affiliation": "owner,collaborator,organization_member",
                 },

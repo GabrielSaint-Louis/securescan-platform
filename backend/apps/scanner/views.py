@@ -673,7 +673,7 @@ def download_report_html(request, scan_id):
     html_string = render_report_html(scan)
 
     filename = f"SecureScan-{ctx['project_name']}-{scan.created_at.strftime('%Y%m%d')}.html"
-    response = HttpResponse(html_string, content_type="text/html; charset=utf-8")
+    return render(request, 'report.html', {'html_string': html_string})
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
     return response
 
@@ -1178,7 +1178,14 @@ def badge_create_pr(request, owner, repo):
 # GitHub App Webhook
 # ---------------------------------------------------------------------------
 
-@csrf_exempt
+logger.error("Badge PR GitHub error %s: %s", exc.response.status_code, exc.response.text[:500])
+        return Response({"error": f"GitHub API error: {exc.response.status_code}"}, status=502)
+
+
+# ---------------------------------------------------------------------------
+# GitHub App Webhook
+# ---------------------------------------------------------------------------
+
 @require_POST
 def github_app_webhook(request):
     """POST /api/scanner/github/webhook/ — Receive GitHub App webhook events."""
