@@ -43,7 +43,7 @@ def scan_for_provider(user_with_profile):
         source_url="https://github.com/example/repo.git",
         status="completed",
         security_score=80.0,
-        workspace_path="/tmp/fake",
+        workspace_path=tempfile.gettempdir(),
     )
 
 
