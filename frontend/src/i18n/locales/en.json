@@ -1,0 +1,669 @@
+{
+  "nav": {
+    "features": "Features",
+    "owasp": "OWASP",
+    "pipeline": "Pipeline",
+    "faq": "FAQ",
+    "login": "Sign in",
+    "startScan": "Start a scan"
+  },
+  "landing": {
+    "hero": {
+      "title": "Secure your code.",
+      "titleHighlight": " Fix automatically.",
+      "subtitle": "Scan your Git repositories with 7 industry-standard analyzers. Map results to the OWASP Top 10. Fix and open a Pull Request.",
+      "cta": "Start an analysis"
+    },
+    "features": {
+      "title": "Everything to secure",
+      "titleHighlight": "your code",
+      "card1Tag": "SAST Analysis",
+      "card1Title": "Semgrep, Bandit, TruffleHog\norchestrated in parallel via Celery.",
+      "card2Tag": "Key figures",
+      "card2Stat": "94",
+      "card2Desc": "of vulnerabilities detected before production deployment.",
+      "card3Tag": "OWASP Mapping",
+      "card3Desc": "Automatic categorization across the 10 OWASP 2025 classes.",
+      "card4Tag": "AI Remediation",
+      "card4Quote": "Our Auto-Fix Engine automatically fixes SQLi, XSS, exposed secrets and weak cryptography — and opens a GitHub PR on your behalf.",
+      "card4Author": "SecureScan Engine",
+      "card4Sub": "Powered by Group 3",
+      "ctaTitle": "Ready to secure your code?",
+      "ctaSubtitle": "Start your first scan.",
+      "ctaButton": "Start an analysis",
+      "ctaGithub": "View on GitHub"
+    },
+    "howItWorks": {
+      "title": "How it",
+      "titleHighlight": "works?",
+      "subtitle": "From Git repository to security report, in 6 automated steps.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Git Repository",
+          "desc": "Enter a Git repository URL. The platform clones and prepares the project for analysis."
+        },
+        {
+          "num": "02",
+          "title": "Parallel Analysis",
+          "desc": "7 analyzers run in parallel: Semgrep, ESLint, npm audit, pip audit, Composer audit, TruffleHog and Bandit."
+        },
+        {
+          "num": "03",
+          "title": "OWASP Mapping",
+          "desc": "Each vulnerability is automatically categorized against the OWASP Top 10 2025 framework."
+        },
+        {
+          "num": "04",
+          "title": "Dashboard",
+          "desc": "Global score, severity charts, OWASP radar, file-level details. Everything is visual."
+        },
+        {
+          "num": "05",
+          "title": "Auto-Fix",
+          "desc": "15+ fix patterns applied automatically. AI suggests corrections for the rest."
+        },
+        {
+          "num": "06",
+          "title": "Automatic PR",
+          "desc": "Fix branch created, corrections committed, Pull Request opened automatically."
+        }
+      ],
+      "stepLabel": "STEP"
+    },
+    "faq": {
+      "title": "Frequently Asked",
+      "titleHighlight": "Questions",
+      "items": [
+        {
+          "q": "What tools does SecureScan integrate?",
+          "a": "SecureScan orchestrates 7 open-source analyzers: Semgrep (multi-language SAST), ESLint Security (JavaScript/Node.js), npm audit (JS dependencies), pip audit (Python dependencies), Composer audit (PHP dependencies), TruffleHog (secret detection in Git history), and Bandit (Python security). Each tool runs in parallel via Celery for fast scanning."
+        },
+        {
+          "q": "Do I need to install anything?",
+          "a": "No. SecureScan runs in Docker — all analyzers are pre-installed in the backend container. Just run docker compose up and the application is accessible at localhost. To scan a repo, simply enter the Git URL."
+        },
+        {
+          "q": "How does OWASP mapping work?",
+          "a": "The mapping algorithm follows 6 steps: check Semgrep OWASP metadata, default mapping by tool, Bandit ID matching, ESLint rule matching, keyword matching on rule_id and message, and fallback if no match. Every category A01 to A10 is covered."
+        },
+        {
+          "q": "What are the auto-fix patterns?",
+          "a": "15+ patterns cover the most common vulnerabilities: SQL injection (prepared statements), XSS (DOMPurify/textContent), eval/exec (safe alternatives), command injection, hardcoded secrets, MD5/SHA1, debug mode, CORS wildcard, cookies without flags, insecure deserialization, and more."
+        },
+        {
+          "q": "How does AI remediation work?",
+          "a": "For vulnerabilities not covered by patterns, SecureScan sends the vulnerable code and its context to the Claude API. The LLM returns a drop-in fix with an explanation and confidence score. Only corrections with confidence >= 70% are applied automatically."
+        },
+        {
+          "q": "Can SecureScan open Pull Requests?",
+          "a": "Yes. After corrections, SecureScan creates a fix/securescan-<id> branch, commits all modifications with a detailed message, pushes to the remote and opens a Pull Request via the GitHub API."
+        }
+      ]
+    },
+    "stats": {
+      "title": "Concrete &",
+      "titleHighlight": "measurable results",
+      "owaspCategories": "OWASP categories covered",
+      "analyzers": "Integrated analyzers",
+      "autoFixPatterns": "Auto-fix patterns"
+    },
+    "cta": {
+      "title": "Ready to secure",
+      "titleHighlight": "your code?",
+      "subtitle": "Start your first scan in under a minute. No installation required — just a Git repository URL.",
+      "button": "Get started now"
+    },
+    "footer": {
+      "description": "Security analysis and code quality platform. Open-source, DevSecOps-ready.",
+      "copyright": "SecureScan — Educational project.",
+      "product": "Product",
+      "productLinks": {
+        "dashboard": "Dashboard",
+        "scanner": "Scanner",
+        "reports": "Reports"
+      },
+      "resources": "Resources",
+      "resourceLinks": {
+        "owasp": "OWASP Top 10",
+        "semgrep": "Semgrep Docs",
+        "docs": "Documentation"
+      },
+      "project": "Project",
+      "projectLinks": {
+        "github": "GitHub",
+        "contribute": "Contribute"
+      }
+    },
+    "owasp": {
+      "title": "OWASP Top 10",
+      "titleHighlight": "— 2025",
+      "subtitle": "Every detected vulnerability is mapped to these 10 categories. Full coverage guaranteed.",
+      "categories": [
+        {
+          "id": "A01",
+          "name": "Broken Access Control",
+          "desc": "IDOR, privilege escalation, SSRF, URL manipulation."
+        },
+        {
+          "id": "A02",
+          "name": "Security Misconfiguration",
+          "desc": "Missing headers, default configs, exposed stack traces, XXE."
+        },
+        {
+          "id": "A03",
+          "name": "Supply Chain Failures",
+          "desc": "Compromised dependencies, malicious packages, insecure CI/CD."
+        },
+        {
+          "id": "A04",
+          "name": "Cryptographic Failures",
+          "desc": "Plaintext data, MD5/SHA1, expired certificates, unencrypted transmission."
+        },
+        {
+          "id": "A05",
+          "name": "Injection",
+          "desc": "SQL injection, XSS, command injection, template injection."
+        },
+        {
+          "id": "A06",
+          "name": "Insecure Design",
+          "desc": "No rate limiting, flawed business logic, mass assignment."
+        },
+        {
+          "id": "A07",
+          "name": "Authentication Failures",
+          "desc": "Brute force, poor session management, missing MFA, weak passwords."
+        },
+        {
+          "id": "A08",
+          "name": "Integrity Failures",
+          "desc": "Insecure deserialization, insecure CI/CD, updates without verification."
+        },
+        {
+          "id": "A09",
+          "name": "Logging & Alerting Failures",
+          "desc": "No security logs, no alerts, no traceability."
+        },
+        {
+          "id": "A10",
+          "name": "Exceptional Conditions",
+          "desc": "Poor error handling, fail open, info leakage via error messages."
+        }
+      ],
+      "priority": "PRIORITY",
+      "badge2025": "2025"
+    }
+  },
+  "auth": {
+    "login": {
+      "or": "or",
+      "emailPlaceholder": "Email address",
+      "passwordPlaceholder": "Password",
+      "submit": "Sign in",
+      "loading": "Signing in…",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account",
+      "errorInvalidCredentials": "Invalid credentials.",
+      "errorOAuth": "OAuth sign-in failed.",
+      "errorEmailRequired": "Email is required.",
+      "errorEmailInvalid": "Invalid email.",
+      "errorPasswordRequired": "Password is required.",
+      "errorPasswordMin": "Minimum 6 characters."
+    },
+    "signup": {
+      "or": "or",
+      "avatarLabel": "Profile picture (optional)",
+      "namePlaceholder": "Full name",
+      "emailPlaceholder": "Email address",
+      "passwordPlaceholder": "Password",
+      "submit": "Create account",
+      "loading": "Creating…",
+      "alreadyHaveAccount": "Already have an account?",
+      "login": "Sign in",
+      "successMessage": "Account created! Redirecting…",
+      "errorDefault": "An error occurred.",
+      "errorCreateAccount": "Error creating account.",
+      "errorNameRequired": "Name is required.",
+      "errorNameMin": "Minimum 3 characters.",
+      "errorEmailRequired": "Email is required.",
+      "errorEmailInvalid": "Invalid email.",
+      "errorPasswordRequired": "Password is required.",
+      "errorPasswordMin": "Minimum 6 characters."
+    }
+  },
+  "app": {
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "scans": "Scans",
+      "vulnerabilities": "Vulnerabilities",
+      "compare": "Compare Scans",
+      "reports": "Reports",
+      "monitoring": "Monitoring",
+      "trends": "Trends",
+      "settings": "Settings",
+      "leaderboard": "Leaderboard",
+      "defaultUser": "User",
+      "logout": "Log Out"
+    },
+    "header": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "scans": "Scans",
+      "reports": "Reports",
+      "settings": "Settings",
+      "notifications": "Notifications"
+    },
+    "dashboard": {
+      "title": "New Security Scan",
+      "subtitle": "Initiate a comprehensive vulnerability analysis. We support Semgrep, ESLint, and OWASP dependency checks.",
+      "totalVulnerabilities": "Total Vulnerabilities",
+      "thisWeek": "+12% this week",
+      "scansCompleted": "Scans Completed",
+      "allOperational": "All systems operational",
+      "criticalIssues": "Critical Issues",
+      "actionRequired": "Action required",
+      "recentScans": "Recent Scans",
+      "viewAll": "View All →",
+      "projectName": "Project Name",
+      "repository": "Repository",
+      "date": "Date",
+      "status": "Status",
+      "actions": "Actions",
+      "noScansYet": "No scans yet. Start an analysis above.",
+      "trendUp": "Score improved by {points} points",
+      "trendDown": "Score dropped by {points} points",
+      "regressionAlert": "Security Regression Detected",
+      "regressionDesc": "Your security score dropped by {points} points since the last scan.",
+      "owaspDistribution": "Vulnerability Distribution (OWASP Top 10)",
+      "runScanToSee": "Run a scan to see the distribution by category."
+    },
+"projectDetail": {
+      "backToProjects": "Projects",
+      "loading": "Loading...",
+      "notFound": "Scan not found",
+      "exportPdf": "Export PDF",
+      "delete": "Delete",
+      "securityScore": "SECURITY SCORE",
+      "critical": "CRITICAL",
+      "high": "HIGH",
+      "totalFindings": "TOTAL FINDINGS",
+      "medium": "medium",
+      "low": "low",
+      "vulnDistribution": "Vulnerability Distribution by Tool",
+      "noFindings": "No findings to display.",
+      "scannerResults": "SCANNER RESULTS",
+      "finding": "finding",
+      "findingsPlural": "findings",
+      "noToolResults": "No tools produced results.",
+      "findingsTitle": "Findings",
+      "all": "All",
+      "noVulnerabilities": "No vulnerabilities found.",
+      "noFilterMatch": "No findings match this filter.",
+      "viewDetails": "View Details",
+      "showingOf": "Showing 50 of",
+      "clearOwaspFilter": "Clear OWASP filter",
+      "deleteProject": "Delete Project",
+      "deleteConfirmMessage": "Are you sure you want to delete",
+      "deleteConfirmDetail": "? This will permanently remove the scan and all its findings. This action cannot be undone.",
+      "cancel": "Cancel",
+      "deleting": "Deleting…"
+    },
+    "scans": {
+      "title": "Scans",
+      "newScan": "New Scan",
+      "loading": "Loading scans...",
+      "noScans": "No scans yet. Start an analysis from the Dashboard.",
+      "noIssues": "No issues",
+      "deleteConfirm": "Delete this scan and all its findings?",
+      "deleteError": "Failed to delete scan",
+      "selected": "selected",
+      "bulkDelete": "Delete selected",
+      "bulkDeleteConfirm": "Delete {count} selected scans and all their findings?",
+      "bulkDeleteSuccess": "{count} scans deleted",
+      "cancelSelection": "Cancel"
+    },
+    "scanDetail": {
+      "attackGraph": "Attack Graph — Kill Chain Analysis",
+      "scanStatus": "Scan Status",
+      "backToDashboard": "Back to Dashboard",
+      "loadingScanStatus": "Loading scan status…",
+      "downloadPdf": "Download PDF Report",
+      "progress": "Progress",
+      "updatesAuto": "Updates automatically",
+      "detectedLanguages": "Detected Languages",
+      "runningAnalyzers": "Running Analyzers",
+      "scanFailed": "Scan Failed",
+      "unexpectedError": "An unexpected error occurred.",
+      "retryDashboard": "Retry on Dashboard",
+      "scanCompleted": "Scan Completed",
+      "score": "Score",
+      "total": "Total",
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "fixAll": "Fix All",
+      "rescan": "Rescan",
+      "fixingAll": "Fixing all…",
+      "detectedVulnerabilities": "Detected Vulnerabilities",
+      "severity": "Severity",
+      "tool": "Tool",
+      "owaspLabel": "OWASP",
+      "clearAllFilters": "Clear all filters",
+      "loadingFindings": "Loading findings...",
+      "noVulnerabilities": "No vulnerabilities detected!",
+      "noFilterMatch": "No findings match your filters.",
+      "vulnerability": "Vulnerability",
+      "filePath": "File Path",
+      "viewFix": "View fix",
+      "generateFix": "Generate fix",
+      "fixAllPr": "Fix All & Create PR",
+      "fixAllPrCreating": "Creating PR...",
+      "fixAllPrSuccess": "Mega PR created!",
+      "fixAllPrExists": "PR already exists.",
+      "fixAllPrNoFixable": "No fixable findings",
+      "pentestReport": "Professional Report",
+      "downloadPentestReport": "Download Professional Report"
+    },
+    "findingDetail": {
+      "scans": "Scans",
+      "project": "Project",
+      "remediation": "Remediation",
+      "detectedBy": "Detected by",
+      "in": "in",
+      "aiSuggests": "The AI model suggests",
+      "downloadPdf": "Download PDF Report",
+      "viewPr": "View PR on GitHub",
+      "applyFix": "Apply Fix & Create PR",
+      "creatingPr": "Creating PR...",
+      "generateAiFix": "Generate AI Fix",
+      "generating": "Generating...",
+      "aiAnalysis": "AI Analysis",
+      "patternFix": "Pattern-based Fix",
+      "patternFixLabel": "Deterministic fix — no AI needed",
+      "scannerDescription": "Scanner Description",
+      "generatingAiAnalysis": "Generating AI analysis...",
+      "clickGenerate": "Click Generate AI Fix to get an analysis and suggested fix.",
+      "confidenceScore": "Severity Score",
+      "high": "High",
+      "estimatedEffort": "Estimated Effort",
+      "toFix": "to fix",
+      "references": "References",
+      "rule": "Rule",
+      "originalInsecure": "Original (Insecure)",
+      "suggestedFix": "Suggested Fix",
+      "copyCode": "Copy code",
+      "otherOccurrences": "Other Occurrences in This File",
+      "line": "Line",
+      "backToScan": "Back to Scan",
+      "loadingDetails": "Loading vulnerability details...",
+      "findingNotFound": "Finding not found.",
+      "generatePoc": "Generate PoC",
+      "generatingPoc": "Generating...",
+      "pocTitle": "Exploit Proof of Concept",
+      "pocExploitType": "Exploit Type",
+      "pocExpectedResult": "Expected Result",
+      "pocImpact": "Impact",
+      "pocDisclaimer": "For authorized security testing only.",
+      "copyExploit": "Copy Exploit"
+    },
+    "vulnerabilities": {
+      "title": "Detected Vulnerabilities",
+      "noCompletedScans": "No completed scans found. Run a scan first.",
+      "scanLabel": "Scan:",
+      "noFindings": "No findings for this scan.",
+      "noFilterMatch": "No findings match the current filters.",
+      "severityLabel": "Severity:",
+      "toolLabel": "Tool:",
+      "all": "All",
+      "selectVulnerability": "Select a vulnerability to see details and AI remediation.",
+      "aiRemediation": "AI Remediation",
+      "clearFilter": "Clear filter"
+    },
+    "compare": {
+      "title": "Scan Comparison",
+      "baseScan": "Base Scan (older)",
+      "targetScan": "Target Scan (newer)",
+      "selectScan": "Select a scan...",
+      "comparing": "Comparing...",
+      "compareBtn": "Compare",
+      "scoreChange": "Score Change",
+      "findingsChange": "Findings Change",
+      "newIssues": "New Issues",
+      "fixed": "Fixed",
+      "unchanged": "Unchanged",
+      "newTab": "New",
+      "fixedTab": "Fixed",
+      "unchangedTab": "Unchanged",
+      "noFindings": "No findings in this category.",
+      "severity": "Severity",
+      "vulnerability": "Vulnerability",
+      "tool": "Tool",
+      "file": "File",
+      "errorCompare": "Failed to compare scans.",
+      "findings": "findings"
+    },
+    "reports": {
+      "title": "Reports",
+      "loading": "Loading reports...",
+      "noReports": "No completed scans yet. Reports are generated after scan completion."
+    },
+    "integrations": {
+      "title": "Integrations",
+      "description": "Configure Semgrep, ESLint, TruffleHog integrations here."
+    },
+    "attackGraph": {
+      "stagesAffected": "kill chain stages affected",
+      "pathsDetected": "attack paths detected",
+      "attackPaths": "Attack Paths"
+    },
+    "trends": {
+      "title": "Security Score Trends",
+      "subtitle": "Track your security score evolution over time across all repositories.",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "days": "days",
+      "noData": "No scan history yet. Run some scans to see your score trends.",
+      "chartTitle": "Score Evolution",
+      "repository": "Repository",
+      "latest": "Latest",
+      "best": "Best",
+      "worst": "Worst",
+      "average": "Average",
+      "trend": "Trend",
+      "scans": "Scans"
+    },
+    "monitoring": {
+      "title": "Continuous Monitoring",
+      "tabRepos": "Monitored Repos",
+      "tabChannels": "Notifications",
+      "addRepo": "Add Repository",
+      "repoName": "Repository (owner/repo)",
+      "installationId": "GitHub Installation ID",
+      "branch": "Branch",
+      "score": "Score",
+      "lastScan": "Last Scan",
+      "status": "Status",
+      "actions": "Actions",
+      "repository": "Repository",
+      "active": "Active",
+      "paused": "Paused",
+      "noRepos": "No repositories monitored yet. Add one to get started.",
+      "repoAdded": "Repository added to monitoring!",
+      "repoRemoved": "Repository removed from monitoring.",
+      "errorLoadRepos": "Failed to load monitored repos.",
+      "errorAddRepo": "Failed to add repository.",
+      "scanHistory": "Scan History",
+      "addChannel": "Add Channel",
+      "channelName": "Channel Name",
+      "channelNamePlaceholder": "e.g. #security-alerts",
+      "events": "Subscribe to events",
+      "noChannels": "No notification channels configured yet.",
+      "channelAdded": "Notification channel added!",
+      "channelRemoved": "Channel removed.",
+      "errorLoadChannels": "Failed to load notification channels.",
+      "errorAddChannel": "Failed to add channel.",
+      "test": "Test",
+      "testSent": "Test notification sent!",
+      "testFailed": "Test notification failed.",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel",
+      "githubNotConnected": "Connect your GitHub account to select repositories for monitoring.",
+      "connectGithub": "Connect with GitHub",
+      "searchRepos": "Search repositories...",
+      "noGithubRepos": "No repositories found."
+    },
+    "settings": {
+      "title": "Settings",
+      "profile": "Profile",
+      "profilePicture": "Profile picture",
+      "clickToChange": "Click to change",
+      "email": "Email",
+      "name": "Name",
+      "newPassword": "New password",
+      "passwordPlaceholder": "Leave empty to keep current",
+      "save": "Save",
+      "saving": "Saving...",
+      "aiProvider": "AI Provider",
+      "aiProviderHint": "Choose which AI service to use for auto-fix suggestions. Groq (LLama 3.3) is free and requires no API key.",
+      "groqFreeHint": "Groq (LLama 3.3) is free — no API key required.",
+      "geminiApiKey": "Gemini API Key",
+      "geminiApiKeyPlaceholder": "Enter your Google Gemini API key",
+      "geminiApiKeyHint": "Get yours at aistudio.google.com",
+      "openaiApiKey": "OpenAI API Key",
+      "openaiApiKeyPlaceholder": "Enter your OpenAI API key",
+      "openaiApiKeyHint": "Get yours at platform.openai.com",
+      "anthropicApiKey": "Anthropic API Key",
+      "anthropicApiKeyPlaceholder": "Enter your Anthropic API key",
+      "anthropicApiKeyHint": "Get yours at console.anthropic.com",
+      "aiKeyRequired": "Please add your API key in Settings to use AI features.",
+      "successMessage": "Profile updated!",
+      "errorMessage": "Error saving changes."
+    },
+    "pwn": {
+      "title": "Start scan on a website",
+      "subtitle": "",
+      "launch": "Launch Pentest",
+      "errorUrl": "Please enter a valid URL.",
+      "disclaimer": "Only scan websites you own or have explicit authorization to test.",
+      "canNavigate": "You can navigate freely — the scan continues in the background.",
+      "complete": "Pentest Complete!",
+      "viewResults": "View Results"
+    },
+    "submitForm": {
+      "title": "Start Security Scan",
+      "subtitle": "Submit a Git repository, ZIP archive, or individual files for analysis.",
+      "gitUrl": "Git URL",
+      "zipArchive": "ZIP Archive",
+      "pasteCode": "Paste Code",
+      "importGithub": "Import from GitHub",
+      "selectRepo": "Select a repository",
+      "orEnterManually": "Or enter URL manually",
+      "repositoryUrl": "Repository URL",
+      "publicOnly": "The URL will be validated before queuing. Private repos supported via GitHub OAuth.",
+      "searchRepos": "Search repositories...",
+      "noReposFound": "No repositories found",
+      "loadingRepos": "Loading GitHub repos...",
+      "zipLabel": "ZIP Archive",
+      "dragDrop": "Drag and drop your ZIP file here, or click to select",
+      "changeFile": "Change file",
+      "selectZip": "Select ZIP file",
+      "maxSize": "Max 50 MB compressed. ZIP bomb protection is applied automatically.",
+      "filename": "Filename",
+      "fileExtHint": "The file extension determines which analyzers are used.",
+      "code": "Code",
+      "pastePlaceholder": "Paste your code here...",
+      "submitting": "Submitting…",
+      "startAnalysis": "Start Analysis",
+      "uploadScan": "Upload & Scan",
+      "errorGitUrl": "Please enter a Git repository URL.",
+      "errorZip": "Please select a ZIP archive.",
+      "errorPasteCode": "Please paste some code to analyze.",
+      "errorValidation": "Validation error. Please check your input.",
+      "errorNetwork": "Network error. Please try again.",
+      "errorUnexpected": "An unexpected error occurred.",
+      "dastScan": "DAST Scan",
+      "dastUrlLabel": "Target Website URL",
+      "dastHint": "Enter the URL of a live website to scan for security vulnerabilities (headers, SSL, XSS, SQLi, CORS, open redirects).",
+      "errorDastUrl": "Please enter a website URL to scan.",
+      "startDast": "Start DAST Scan"
+    },
+    "bounty": {
+      "title": "Bounty Board",
+      "subtitle": "Earn points by fixing vulnerabilities. Climb the leaderboard!",
+      "yourStats": "Your Stats",
+      "totalPoints": "Total Points",
+      "level": "Level",
+      "streak": "Fix Streak",
+      "multiplier": "Multiplier",
+      "rank": "Rank",
+      "leaderboard": "Leaderboard",
+      "nextLevel": "Next Level",
+      "pointsToGo": "{points} pts to go",
+      "days": "days",
+      "noActivity": "No activity yet. Generate a fix to earn your first points!",
+      "player": "Player",
+      "points": "Points",
+      "widget": {
+        "title": "Bounty Board",
+        "viewAll": "View Leaderboard →"
+      }
+    },
+    "badge": {
+      "title": "Security Badge",
+      "preview": "Live preview — updates after each scan",
+      "copied": "Copied!",
+      "addToReadme": "Add badge to README",
+      "addToReadmeDesc": "Create a PR that adds the security score badge to your repository's README",
+      "createPr": "Create PR"
+    }
+  },
+  "scanner": {
+    "status": {
+      "pending": "Queued",
+      "cloning": "Cloning",
+      "detecting": "Detecting Languages",
+      "scanning": "Scanning",
+      "aggregating": "Aggregating",
+      "crawling": "Crawling",
+      "completed": "Completed",
+      "failed": "Failed"
+    }
+  },
+  "chat": {
+    "title": "SecureScan Assistant",
+    "toggle": "Open chat",
+    "placeholder": "Ask a security question...",
+    "welcome": "Ask me about OWASP, vulnerabilities, secure coding, or anything security-related.",
+    "welcomeFinding": "Ask me about this vulnerability, review the fix, or ask any security question.",
+    "findingContext": "Finding context",
+    "clear": "Clear chat",
+    "online": "Online",
+    "error": "An error occurred. Please try again."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "all": "All",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "menu": "Menu",
+    "fixWithAi": "Fix with AI",
+    "generatingFix": "Generating AI fix...",
+    "aiAnalysis": "AI Analysis",
+    "original": "Original",
+    "suggestedFix": "Suggested Fix",
+    "viewPrGithub": "View PR on GitHub",
+    "applyFixCreatePr": "Apply Fix & Create PR",
+    "creatingPr": "Creating PR...",
+    "cachedResult": "Cached result",
+    "regenerate": "Regenerate",
+    "manualFixRequired": "This fix must be applied manually (dependency/config change).",
+    "copyFix": "Copy Fix",
+    "copiedToClipboard": "Fix copied to clipboard!"
+  }
+}
