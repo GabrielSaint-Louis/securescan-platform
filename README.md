@@ -6,8 +6,8 @@
 
 ### Security Orchestration Platform for Modern Development Teams
 
-[![CI Pipeline](https://github.com/MrMblock/securescan-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/MrMblock/securescan-platform/actions/workflows/ci.yml)
-[![CD Pipeline](https://github.com/MrMblock/securescan-platform/actions/workflows/cd.yml/badge.svg)](https://github.com/MrMblock/securescan-platform/actions/workflows/cd.yml)
+[![CI Pipeline](https://github.com/GabrielSaint-Louis/securescan-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielSaint-Louis/securescan-platform/actions/workflows/ci.yml)
+[![CD Pipeline](https://github.com/GabrielSaint-Louis/securescan-platform/actions/workflows/cd.yml/badge.svg)](https://github.com/GabrielSaint-Louis/securescan-platform/actions/workflows/cd.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://python.org)
 [![Django 5.1](https://img.shields.io/badge/Django-5.1-092E20?logo=django&logoColor=white)](https://djangoproject.com)
@@ -261,7 +261,7 @@ SecureScan acts as an **orchestration layer** — it runs the right analyzers fo
 
 ```bash
 # 1. Clone
-git clone https://github.com/MrMblock/securescan-platform.git
+git clone https://github.com/GabrielSaint-Louis/securescan-platform.git
 cd securescan-platform
 
 # 2. Environment
